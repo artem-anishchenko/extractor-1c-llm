@@ -1,0 +1,331 @@
+{
+  "report_type": "Оборотно-сальдовая ведомость",
+  "period": "за 1 Квартал 2026 г.",
+  "metrics": [
+    {
+      "code": "10",
+      "item_name": "Материалы",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": 114418.4,
+        "b_credit": null,
+        "o_debit": 88316.34,
+        "o_credit": 211642.45,
+        "e_debit": null,
+        "e_credit": 8907.71
+      }
+    },
+    {
+      "code": "10.01",
+      "item_name": "Сырье и материалы",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": 114418.4,
+        "b_credit": null,
+        "o_debit": 88316.34,
+        "o_credit": 211642.45,
+        "e_debit": null,
+        "e_credit": 8907.71
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Участок №45 (Зимин) (Целевой взнос на дороги)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 42516.95,
+        "b_credit": null,
+        "o_debit": null,
+        "o_credit": 41877.03,
+        "e_debit": 639.92,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ООО 'Водоканал' (Членские взносы 2026)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 47001.48,
+        "b_credit": null,
+        "o_debit": 31632.57,
+        "o_credit": 112146.46,
+        "e_debit": null,
+        "e_credit": 33512.41
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Участок №12 (Фролов) (Договор №104-Э)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 24899.97,
+        "b_credit": null,
+        "o_debit": 56683.77,
+        "o_credit": 57618.96,
+        "e_debit": 23964.78,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "50",
+      "item_name": "Касса",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": 68151.49,
+        "b_credit": null,
+        "o_debit": 111276.16,
+        "o_credit": 32527.3,
+        "e_debit": 146900.35,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "50.01",
+      "item_name": "Касса организации",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": 68151.49,
+        "b_credit": null,
+        "o_debit": 111276.16,
+        "o_credit": 32527.3,
+        "e_debit": 146900.35,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ООО 'Водоканал' (Целевой взнос на дороги)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 59393.84,
+        "b_credit": null,
+        "o_debit": 92581.71,
+        "o_credit": 26876.82,
+        "e_debit": 125098.73,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Участок №45 (Зимин) (Основной договор)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 8757.65,
+        "b_credit": null,
+        "o_debit": 18694.45,
+        "o_credit": 5650.48,
+        "e_debit": 21801.62,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "60",
+      "item_name": "Расчеты с поставщиками и подрядчиками",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": 143699.51,
+        "b_credit": 98241.11,
+        "o_debit": 363794.05,
+        "o_credit": 522948.99,
+        "e_debit": null,
+        "e_credit": 113696.54
+      }
+    },
+    {
+      "code": "60.01",
+      "item_name": "Расчеты с поставщиками (в руб.)",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": null,
+        "b_credit": 98241.11,
+        "o_debit": 314963.47,
+        "o_credit": 291563.67,
+        "e_debit": null,
+        "e_credit": 74841.31
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ООО 'Водоканал' (Договор №104-Э)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 76605.67,
+        "o_debit": 77815.53,
+        "o_credit": 85954.55,
+        "e_debit": null,
+        "e_credit": 84744.69
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ООО 'Водоканал' (Целевой взнос на дороги)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 19073.44,
+        "o_debit": 98359.31,
+        "o_credit": 95341.71,
+        "e_debit": null,
+        "e_credit": 16055.84
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ПАО 'КрасноярскЭнерго' (Договор №104-Э)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 2562.0,
+        "o_debit": 138788.63,
+        "o_credit": 110267.41,
+        "e_debit": 25959.22,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "60.02",
+      "item_name": "Расчеты по авансам выданным",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": 143699.51,
+        "b_credit": null,
+        "o_debit": 48830.58,
+        "o_credit": 231385.32,
+        "e_debit": null,
+        "e_credit": 38855.23
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ООО 'Водоканал' (Основной договор)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 69610.19,
+        "b_credit": null,
+        "o_debit": 48830.58,
+        "o_credit": 108259.91,
+        "e_debit": 10180.86,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ООО 'Водоканал' (Членские взносы 2026)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 74089.32,
+        "b_credit": null,
+        "o_debit": null,
+        "o_credit": 123125.41,
+        "e_debit": null,
+        "e_credit": 49036.09
+      }
+    },
+    {
+      "code": "86",
+      "item_name": "Целевое финансирование",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": null,
+        "b_credit": 136434.83,
+        "o_debit": 427091.56,
+        "o_credit": 340405.41,
+        "e_debit": null,
+        "e_credit": 49748.68
+      }
+    },
+    {
+      "code": "86.01",
+      "item_name": "Целевые взносы",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": null,
+        "b_credit": 18270.73,
+        "o_debit": 217507.76,
+        "o_credit": 98478.07,
+        "e_debit": 100758.96,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Участок №12 (Фролов) (Договор №104-Э)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 6760.91,
+        "o_debit": 70412.18,
+        "o_credit": 31331.28,
+        "e_debit": 32319.99,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ПАО 'КрасноярскЭнерго' (Членские взносы 2026)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 11509.82,
+        "o_debit": 147095.58,
+        "o_credit": 67146.79,
+        "e_debit": 68438.97,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "86.02",
+      "item_name": "Членские взносы",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": null,
+        "b_credit": 118164.1,
+        "o_debit": 209583.8,
+        "o_credit": 241927.34,
+        "e_debit": null,
+        "e_credit": 150507.64
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Участок №45 (Зимин) (Членские взносы 2026)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 59814.25,
+        "o_debit": 116695.38,
+        "o_credit": 101371.2,
+        "e_debit": null,
+        "e_credit": 44490.07
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ПАО 'КрасноярскЭнерго' (Целевой взнос на дороги)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 17056.64,
+        "o_debit": 52736.84,
+        "o_credit": 5033.38,
+        "e_debit": 30646.82,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ПАО 'КрасноярскЭнерго' (Основной договор)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 41293.21,
+        "o_debit": 40151.58,
+        "o_credit": 135522.76,
+        "e_debit": null,
+        "e_credit": 136664.39
+      }
+    }
+  ]
+}
