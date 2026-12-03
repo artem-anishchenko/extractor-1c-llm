@@ -1,28 +1,30 @@
 import os
 from typing import Optional, List
-from app.schemas import CorporateReport, FinancialMetric, AccountBalances
+from app.schemas import ExtractedReport, ReportMetadata, FinancialIndicator, AccountBalances
 
 def parse_multi_column_line(line: str) -> Optional[dict]:
-    if "|" not in line or line.startswith("---"):
+    """Разбор одной строки многоколоночной Markdown-таблицы ОСВ 1С"""
+    if "|" not in line or line.strip().startswith("---"):
         return None
         
     parts = line.split("|")
-    if len(parts) < 9: # Код + Наименование + 6 колонок
+    if len(parts) < 9:
         return None
         
-    code = parts[0].strip()
+    code_raw = parts[0].strip()
     name_raw = parts[1]
     
-    # Фильтруем технические заголовки шапки
-    if code.lower() in ["счет", ""] and "наименование" in name_raw.lower():
+    # Фильтруем технический заголовок шапки таблицы
+    if code_raw.lower() in ["счет", ""] and "наименование" in name_raw.lower():
         return None
         
-    # Считаем уровень иерархии по отступам наименования
-    leading_spaces = len(name_raw) - len(name_raw.lstrip(' '))
-    hierarchy_level = leading_spaces // 2
+    code = code_raw if code_raw else None
     item_name = name_raw.strip()
     
-    # Функция безопасного парсинга чисел из ячеек 1С
+    # Считаем уровень иерархии по ведущим пробелам наименования
+    leading_spaces = len(name_raw) - len(name_raw.lstrip(' '))
+    hierarchy_level = leading_spaces // 2
+    
     def parse_val(val_str: str) -> Optional[float]:
         clean = val_str.replace(" ", "").strip()
         if not clean:
@@ -46,23 +48,30 @@ def parse_multi_column_line(line: str) -> Optional[dict]:
         }
     }
 
-def run_baseline_extractor(file_path: str) -> CorporateReport:
+def run_baseline_extractor(file_path: str) -> ExtractedReport:
+    """Читает текстовый файл отчета 1С и преобразует его в модель ExtractedReport"""
     with open(file_path, "r", encoding="utf-8") as f:
         lines = f.readlines()
 
+    company_name = "Не определена"
     period = "Не определен"
-    metrics: List[FinancialMetric] = []
+    metrics: List[FinancialIndicator] = []
+
+    # Извлечение метаданных шапки отчета
+    if len(lines) >= 2:
+        company_name = lines[0].strip()
+        if "ведомость за" in lines[1].lower():
+            period = lines[1].split("ведомость")[-1].strip()
 
     for line in lines:
-        if "ведомость за" in line.lower():
-            period = line.split("ведомость")[-1].strip()
-            continue
-            
         parsed = parse_multi_column_line(line)
         if parsed:
-            metrics.append(FinancialMetric(**parsed))
+            metrics.append(FinancialIndicator(**parsed))
 
-    return CorporateReport(period=period, metrics=metrics)
+    return ExtractedReport(
+        metadata=ReportMetadata(company_name=company_name, period=period),
+        metrics=metrics
+    )
 
 if __name__ == "__main__":
     test_file = "data/input/report_01.txt"

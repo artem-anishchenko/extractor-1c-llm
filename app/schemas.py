@@ -1,11 +1,14 @@
 ﻿from pydantic import BaseModel, Field
 from typing import List, Optional
 
+class ReportMetadata(BaseModel):
+    """Метаданные («шапка») отчета 1С"""
+    company_name: str = Field(..., description="Наименование организации, например, СНТ 'ПОБЕДА'")
+    report_type: str = Field("Оборотно-сальдовая ведомость", description="Тип финансового отчета")
+    period: str = Field(..., description="Отчетный период, например, 'за 2026 г.'")
+
 class AccountBalances(BaseModel):
-    """
-    Бухгалтерские показатели для одной строки ОСВ.
-    Используем Optional, так как ячейки в матрице 1С могут быть пустыми.
-    """
+    """6 финансовых колонок показателей бухгалтерского учета строки ОСВ"""
     b_debit: Optional[float] = Field(None, description="Сальдо на начало периода: Дебет")
     b_credit: Optional[float] = Field(None, description="Сальдо на начало периода: Кредит")
     o_debit: Optional[float] = Field(None, description="Обороты за период: Дебет")
@@ -13,39 +16,20 @@ class AccountBalances(BaseModel):
     e_debit: Optional[float] = Field(None, description="Сальдо на конец периода: Дебет")
     e_credit: Optional[float] = Field(None, description="Сальдо на конец периода: Кредит")
 
-class FinancialMetric(BaseModel):
-    """
-    Модель строки счета, субсчета или аналитического разреза (субконто) в ОСВ.
-    """
-    code: Optional[str] = Field(
-        None, 
-        description="Номер счета или субсчета (например, '10', '10.01'). Может быть null для строк аналитики (субконто/контрагенты)."
-    )
-    item_name: str = Field(
-        ..., 
-        description="Наименование счета бухгалтерского учета или объекта аналитики (контрагент, договор, субконто)."
-    )
-    hierarchy_level: int = Field(
-        ..., 
-        description="Уровень вложенности (0 - синтетический счет, 1 - субсчет, 2 - детальное субконто/контрагент)"
-    )
-    values: AccountBalances = Field(
-        ..., 
-        description="6 колонок дебетовых и кредитовых показателей для данной строки"
-    )
+class FinancialIndicator(BaseModel):
+    """Строка финансового показателя (счета, субсчета или субконто) с учетом иерархии"""
+    code: Optional[str] = Field(None, description="Номер счета/субсчета. Может быть null для строк аналитики субконто.")
+    item_name: str = Field(..., description="Наименование статьи учета или объекта аналитики (контрагента)")
+    hierarchy_level: int = Field(..., description="Уровень вложенности (0 - синтетический счет, 1 - субсчет, 2 - субконто)")
+    values: AccountBalances = Field(..., description="Набор из 6 числовых бухгалтерских показателей")
 
-class CorporateReport(BaseModel):
-    """
-    Итоговая структура извлеченной Оборотно-сальдовой ведомости.
-    """
-    report_type: str = Field("Оборотно-сальдовая ведомость", description="Тип финансового отчета")
-    period: str = Field(..., description="Отчетный период, извлеченный из шапки отчета")
-    metrics: List[FinancialMetric] = Field(..., description="Последовательный список строк ведомости с их показателями")
+class ExtractedReport(BaseModel):
+    """Итоговая структура структурированного финансового отчета"""
+    metadata: ReportMetadata = Field(..., description="Данные заголовка отчета")
+    metrics: List[FinancialIndicator] = Field(..., description="Последовательный список извлеченных показателей")
 
 class ExtractionLog(BaseModel):
-    """
-    Модель логирования нефункциональных метрик производительности системы.
-    """
-    execution_time_sec: float = Field(..., description="Время обработки отчета локальной системой в секундах")
-    model_name: str = Field(..., description="Имя использованной локальной модели или парсера")
-    schema_valid: bool = Field(..., description="Флаг успешности жесткой валидации схемы (Strict Schema Validity)")
+    """Служебная модель для фиксации нефункциональных требований производительности"""
+    execution_time_sec: float = Field(..., description="Время обработки отчета локальной системой")
+    model_name: str = Field(..., description="Имя использованной модели или парсера")
+    schema_valid: bool = Field(..., description="Флаг успешности жесткой валидации схемы")
