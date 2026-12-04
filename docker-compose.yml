@@ -1,0 +1,48 @@
+﻿version: '3.8'
+
+services:
+  # 1. Сервис локального ИИ-сервера Ollama
+  ollama:
+    image: ollama/ollama:latest
+    container_name: financial_extractor_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - .:/root/.ollama  # Монтируем корень проекта, чтобы контейнер видел ваш файл .gguf
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    # Если на защите будет ПК с поддержкой NVIDIA GPU, Docker автоматически пробросит видеокарту:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # 2. Сервис асинхронного REST API бэкенда
+  backend:
+    build: .
+    container_name: financial_extractor_backend
+    command: python -m uvicorn app.api.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+      - OLLAMA_HOST=http://ollama:11434  # Жестко связываем бэкенд с контейнером ollama внутри сети Docker
+    depends_on:
+      - ollama
+
+  # 3. Сервис графического веб-интерфейса сайта
+  frontend:
+    build: .
+    container_name: financial_extractor_frontend
+    command: python -m streamlit run app/ui/ui.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    depends_on:
+      - backend
