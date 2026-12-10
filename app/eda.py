@@ -2,41 +2,68 @@ import os
 import glob
 
 def run_eda_and_split():
-    input_files = sorted(glob.glob("data/input/report_*.txt"))
-    total_files = len(input_files)
+    # Корневой каталог, где хранятся папки с нашими текстовыми выгрузками 1С
+    base_input_dir = "data/input"
+    # Перечень физически изолированных сплитов данных для обучения, валидации и тестирования
+    splits = ["train", "val", "test"]
     
+    # Используем dictionary comprehension для поиска всех файлов report_*.txt в каждом подкаталоге
+    split_files = {split: sorted(glob.glob(os.path.join(base_input_dir, split, "report_*.txt"))) for split in splits}
+    
+    # Подсчитываем суммарное количество файлов во всех трех подпапках
+    total_files = sum(len(files) for files in split_files.values())
+    
+    # Защитный триггер: если файлов нет вообще, сигнализируем о необходимости запустить генератор данных
     if total_files == 0:
-        print("[ОШИБКА] Датасет пуст. Сначала запустите app.generator")
+        print(f"[ОШИБКА] Датасет пуст в {base_input_dir}. Сначала запустите обновленный generator.py")
         return
 
-    # Фиксируем разбиение по индексам
-    validation_set = input_files[:30] # Первые 30 файлов (01-30)
-    test_set = input_files[30:]       # Остальные 20 файлов (31-50)
+    # Инициализируем счетчики для разведочного анализа данных (EDA)
+    total_chars = 0  # Общее количество символов во всем датасете
+    total_lines = 0  # Общее количество строк во всем датасете
+    osv_count = 0    # Количество отчетов типа "Оборотно-сальдовая ведомость"
+    balance_count = 0  # Количество отчетов типа "Бухгалтерский баланс"
     
-    total_chars = 0
-    total_lines = 0
-    
-    for f_path in input_files:
-        with open(f_path, "r", encoding="utf-8") as f:
-            content = f.read()
-            total_chars += len(content)
-            total_lines += len(content.splitlines())
-            
+    # Анализируем файлы по всем подпапкам (наполняем статистику)
+    for split, files in split_files.items():
+        for f_path in files:
+            # Открываем каждый файл на чтение в стандартной кодировке utf-8
+            with open(f_path, "r", encoding="utf-8") as f:
+                content = f.read()
+                # Аккумулируем длину текста в символах
+                total_chars += len(content)
+                # Разбиваем текст по переносам строк и аккумулируем количество строк
+                total_lines += len(content.splitlines())
+                
+                # Детектируем тип отчета по наличию ключевой фразы в тексте
+                if "Бухгалтерский баланс" in content:
+                    balance_count += 1
+                else:
+                    osv_count += 1
+                
+    # Вычисляем средние геометрические показатели размера одного бухгалтерского документа
     avg_chars = total_chars / total_files
     avg_lines = total_lines / total_files
 
-    # Вывод "Паспорта датасета" для Раздела 2 вашей ПЗ
+    # Вывод "Паспорта датасета"
     print("=========================================================")
     print("📈 ПАСПОРТ СИНТЕТИЧЕСКОГО ДАТАСЕТА (РАЗДЕЛ 2 ПЗ)")
     print("=========================================================")
-    print(f"Общий объем выборки:        {total_files} текстовых отчетов 1С (ОСВ)")
-    print(f"Выборка промпт-инжиниринга:  {len(validation_set)} отчетов (report_01.txt - report_30.txt)")
-    print(f"Отложенная тестовая выборка: {len(test_set)} отчетов (report_31.txt - report_50.txt)")
+    print(f"Общий объем выборки:        {total_files} textual reports 1C")
+    print(f"  └─ Оборотно-сальдовые ведомости (ОСВ): {osv_count} шт.")
+    print(f"  └─ Бухгалтерские балансы (Форма №1):   {balance_count} шт.")
+    print("---------------------------------------------------------")
+    print(f"Стратегия разбиения данных (Физическое Data Splitting):")
+    print(f"1. Обучающая выборка (Prompt Tuning): {len(split_files['train'])} отчетов (физическая папка /train)")
+    print(f"2. Валидационная выборка (Validation): {len(split_files['val'])} отчетов (физическая папка /val)")
+    print(f"3. Отложенная тестовая выборка (Test): {len(split_files['test'])} отчетов (физическая папка /test)")
+    print("---------------------------------------------------------")
     print(f"Общее кол-во строк в датасете: {total_lines}")
+    # Выводим средние значения с точностью до одного знака после запятой
     print(f"Средняя длина одного отчета:   {avg_lines:.1f} строк ({avg_chars:.1f} символов)")
-    print("Распределение целевой переменной: Сбалансированное (13 сущностей/показателей на отчет)")
     print("Пропуски и дубликаты:       Отсутствуют (детерминированная генерация)")
     print("=========================================================")
 
 if __name__ == "__main__":
+    # Точка входа: запускает скрипт анализа и вывода паспорта при прямом запуске файла
     run_eda_and_split()

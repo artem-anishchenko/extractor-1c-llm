@@ -1,35 +1,50 @@
-﻿from pydantic import BaseModel, Field
+﻿# Импортируем базовый класс для создания схем валидации и специальный класс Field для метаданных полей
+from pydantic import BaseModel, Field
+# Импортируем типы данных для аннотации: List (списки) и Optional (для полей, которые могут быть null/None)
 from typing import List, Optional
 
 class ReportMetadata(BaseModel):
     """Метаданные («шапка») отчета 1С"""
+    # Обязательное строковое поле (..., означает 'required') с описанием для LLM/валидатора
     company_name: str = Field(..., description="Наименование организации, например, СНТ 'ПОБЕДА'")
-    report_type: str = Field("Оборотно-сальдовая ведомость", description="Тип финансового отчета")
+    # Тип отчета: помогает системе понять, как интерпретировать данные ниже
+    report_type: str = Field(..., description="Тип финансового отчета (Оборотно-сальдовая ведомость или Бухгалтерский баланс)")
+    # Строковое представление периода (например, квартал, год)
     period: str = Field(..., description="Отчетный период, например, 'за 2026 г.'")
 
 class AccountBalances(BaseModel):
-    """6 финансовых колонок показателей бухгалтерского учета строки ОСВ"""
-    b_debit: Optional[float] = Field(None, description="Сальдо на начало периода: Дебет")
+    """6 финансовых колонок показателей бухгалтерского учета строки отчета 1С"""
+    # Все поля опциональны (дефолт None), так как в ОСВ некоторые ячейки могут быть пустыми
+    b_debit: Optional[float] = Field(None, description="Сальдо на начало периода: Дебет / Нач. Сальдо")
     b_credit: Optional[float] = Field(None, description="Сальдо на начало периода: Кредит")
-    o_debit: Optional[float] = Field(None, description="Обороты за период: Дебет")
-    o_credit: Optional[float] = Field(None, description="Обороты за период: Кредит")
-    e_debit: Optional[float] = Field(None, description="Сальдо на конец периода: Дебет")
+    o_debit: Optional[float] = Field(None, description="Обороты за период: Дебет / Изм. Плюс")
+    o_credit: Optional[float] = Field(None, description="Обороты за период: Кредит / Изм. Минус")
+    e_debit: Optional[float] = Field(None, description="Сальдо на конец периода: Дебет / Кон. Сальдо")
     e_credit: Optional[float] = Field(None, description="Сальдо на конец периода: Кредит")
 
 class FinancialIndicator(BaseModel):
     """Строка финансового показателя (счета, субсчета или субконто) с учетом иерархии"""
-    code: Optional[str] = Field(None, description="Номер счета/субсчета. Может быть null для строк аналитики субконто.")
+    # Номер счета (например, '60' или '60.01'). Может отсутствовать, если это текстовое субконто
+    code: Optional[str] = Field(None, description="Номер счета/субсчета или код строки баланса. Может быть null.")
+    # Текстовое название (например, 'Расчеты с поставщиками' или имя контрагента 'ООО Ромашка')
     item_name: str = Field(..., description="Наименование статьи учета или объекта аналитики (контрагента)")
-    hierarchy_level: int = Field(..., description="Уровень вложенности (0 - синтетический счет, 1 - субсчет, 2 - субконто)")
-    values: AccountBalances = Field(..., description="Набор из 6 числовых бухгалтерских показателей")
+    # Числовой маркер вложенности для последующей сборки дерева или правильного отображения в UI
+    hierarchy_level: int = Field(..., description="Уровень вложенности (0 - группа/счет, 1 - субсчет, 2 - субконто/аналитика)")
+    # Вложенная модель AccountBalances, содержащая числовые итоги по этой строке
+    values: AccountBalances = Field(..., description="Набор из 6 числовых показателей финансового баланса")
 
 class ExtractedReport(BaseModel):
     """Итоговая структура структурированного финансового отчета"""
+    # Объект с метаданными (организация, период)
     metadata: ReportMetadata = Field(..., description="Данные заголовка отчета")
+    # Плоский упорядоченный список строк отчета, иерархия которых определяется полем hierarchy_level
     metrics: List[FinancialIndicator] = Field(..., description="Последовательный список извлеченных показателей")
 
 class ExtractionLog(BaseModel):
     """Служебная модель для фиксации нефункциональных требований производительности"""
+    # Время, затраченное на процессинг (для мониторинга скорости и SLA)
     execution_time_sec: float = Field(..., description="Время обработки отчета локальной системой")
+    # Технический идентификатор модели (например, 'gpt-4o' или имя кастомного парсера)
     model_name: str = Field(..., description="Имя использованной модели или парсера")
+    # Результат проверки: прошел ли JSON-отдельный файл полную валидацию схемой Pydantic
     schema_valid: bool = Field(..., description="Флаг успешности жесткой валидации схемы")

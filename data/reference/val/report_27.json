@@ -1,0 +1,435 @@
+{
+  "report_type": "Бухгалтерский баланс (Форма №1)",
+  "period": "за 2022 г.",
+  "metrics": [
+    {
+      "code": "1100",
+      "item_name": "ВНЕОБОРОТНЫЕ АКТИВЫ",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": 185995.67,
+        "b_credit": null,
+        "o_debit": 466807.3,
+        "o_credit": 261565.02,
+        "e_debit": 391237.95,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "1110",
+      "item_name": "Нематериальные активы",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": 185995.67,
+        "b_credit": null,
+        "o_debit": 132663.06,
+        "o_credit": 162753.0,
+        "e_debit": 155905.73,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Основной склад",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 75470.01,
+        "b_credit": null,
+        "o_debit": 19649.66,
+        "o_credit": 24785.49,
+        "e_debit": 70334.18,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Торговый зал",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 36075.73,
+        "b_credit": null,
+        "o_debit": 75644.0,
+        "o_credit": 107541.52,
+        "e_debit": 4178.21,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Расчетный счет",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 74449.93,
+        "b_credit": null,
+        "o_debit": 37369.4,
+        "o_credit": 30425.99,
+        "e_debit": 81393.34,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "1150",
+      "item_name": "Основные средства",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": null,
+        "b_credit": null,
+        "o_debit": 334144.24,
+        "o_credit": 98812.02,
+        "e_debit": 235332.22,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Центральный офис",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": null,
+        "o_debit": 142574.28,
+        "o_credit": 61782.21,
+        "e_debit": 80792.07,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Расчетный счет",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": null,
+        "o_debit": 138550.54,
+        "o_credit": 37029.81,
+        "e_debit": 101520.73,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Расчетный счет",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": null,
+        "o_debit": 53019.42,
+        "o_credit": null,
+        "e_debit": 53019.42,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "1200",
+      "item_name": "ОБОРОТНЫЕ АКТИВЫ",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": 154587.1,
+        "b_credit": null,
+        "o_debit": 332572.8,
+        "o_credit": 507345.77,
+        "e_debit": null,
+        "e_credit": 20185.87
+      }
+    },
+    {
+      "code": "1210",
+      "item_name": "Запасы",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": 22686.57,
+        "b_credit": null,
+        "o_debit": 98545.23,
+        "o_credit": 183367.69,
+        "e_debit": null,
+        "e_credit": 62135.89
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Центральный офис",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": null,
+        "o_debit": 17865.27,
+        "o_credit": 97669.89,
+        "e_debit": null,
+        "e_credit": 79804.62
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Центральный офис",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 22686.57,
+        "b_credit": null,
+        "o_debit": 14830.24,
+        "o_credit": 20665.02,
+        "e_debit": 16851.79,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Основной склад",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": null,
+        "o_debit": 65849.72,
+        "o_credit": 65032.78,
+        "e_debit": 816.94,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "1230",
+      "item_name": "Дебиторская задолженность",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": 82036.24,
+        "b_credit": null,
+        "o_debit": 189728.74,
+        "o_credit": 188959.97,
+        "e_debit": 82805.01,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Центральный офис",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 9911.43,
+        "b_credit": null,
+        "o_debit": 130287.35,
+        "o_credit": 104638.26,
+        "e_debit": 35560.52,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Торговый зал",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 64337.18,
+        "b_credit": null,
+        "o_debit": null,
+        "o_credit": null,
+        "e_debit": 64337.18,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Центральный офис",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 7787.63,
+        "b_credit": null,
+        "o_debit": 59441.39,
+        "o_credit": 84321.71,
+        "e_debit": null,
+        "e_credit": 17092.69
+      }
+    },
+    {
+      "code": "1250",
+      "item_name": "Денежные средства и эквиваленты",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": 49864.29,
+        "b_credit": null,
+        "o_debit": 44298.83,
+        "o_credit": 135018.11,
+        "e_debit": null,
+        "e_credit": 40854.99
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Центральный офис",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 49864.29,
+        "b_credit": null,
+        "o_debit": 9494.01,
+        "o_credit": 28924.59,
+        "e_debit": 30433.71,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Валютный счет",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": null,
+        "o_debit": 34804.82,
+        "o_credit": 106093.52,
+        "e_debit": null,
+        "e_credit": 71288.7
+      }
+    },
+    {
+      "code": "1300",
+      "item_name": "КАПИТАЛ И РЕЗЕРВЫ",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": null,
+        "b_credit": 198522.45,
+        "o_debit": 188433.61,
+        "o_credit": 416137.0,
+        "e_debit": null,
+        "e_credit": 426225.84
+      }
+    },
+    {
+      "code": "1310",
+      "item_name": "Уставный капитал",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": null,
+        "b_credit": 78642.88,
+        "o_debit": 67002.86,
+        "o_credit": 283231.66,
+        "e_debit": null,
+        "e_credit": 294871.68
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Центральный офис",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 25197.25,
+        "o_debit": null,
+        "o_credit": 84701.08,
+        "e_debit": null,
+        "e_credit": 109898.33
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Валютный счет",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 13980.01,
+        "o_debit": 67002.86,
+        "o_credit": 100992.93,
+        "e_debit": null,
+        "e_credit": 47970.08
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Расчетный счет",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 39465.62,
+        "o_debit": null,
+        "o_credit": 97537.65,
+        "e_debit": null,
+        "e_credit": 137003.27
+      }
+    },
+    {
+      "code": "1370",
+      "item_name": "Нераспределенная прибыль",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": null,
+        "b_credit": 119879.57,
+        "o_debit": 121430.75,
+        "o_credit": 132905.34,
+        "e_debit": null,
+        "e_credit": 131354.16
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Валютный счет",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 67813.99,
+        "o_debit": 62632.77,
+        "o_credit": 100850.81,
+        "e_debit": null,
+        "e_credit": 106032.03
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Основной склад",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 52065.58,
+        "o_debit": 58797.98,
+        "o_credit": 32054.53,
+        "e_debit": null,
+        "e_credit": 25322.13
+      }
+    },
+    {
+      "code": "1500",
+      "item_name": "КРАТКОСРОЧНЫЕ ОБЯЗАТЕЛЬСТВА",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": null,
+        "b_credit": 44984.92,
+        "o_debit": 209886.53,
+        "o_credit": 117424.28,
+        "e_debit": 47477.33,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "1520",
+      "item_name": "Кредиторская задолженность",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": null,
+        "b_credit": 44984.92,
+        "o_debit": 209886.53,
+        "o_credit": 117424.28,
+        "e_debit": 47477.33,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Центральный офис",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 36299.75,
+        "o_debit": 126376.42,
+        "o_credit": 26913.95,
+        "e_debit": 63162.72,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Субконто: Основной склад",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 8685.17,
+        "o_debit": 83510.11,
+        "o_credit": 90510.33,
+        "e_debit": null,
+        "e_credit": 15685.39
+      }
+    }
+  ]
+}

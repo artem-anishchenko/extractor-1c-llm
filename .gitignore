@@ -5,3 +5,8 @@ logs/*.log
 .DS_Store
 .idea/
 .vscode/
+
+*.gguf
+logs/
+models/
+cache/

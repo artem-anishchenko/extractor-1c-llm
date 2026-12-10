@@ -1,0 +1,344 @@
+{
+  "report_type": "Оборотно-сальдовая ведомость",
+  "period": "за 2022 г.",
+  "metrics": [
+    {
+      "code": "10",
+      "item_name": "Материалы",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": 26529.81,
+        "b_credit": null,
+        "o_debit": 194362.41,
+        "o_credit": 192082.6,
+        "e_debit": 28809.62,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "10.01",
+      "item_name": "Сырье и материалы",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": 26529.81,
+        "b_credit": null,
+        "o_debit": 194362.41,
+        "o_credit": 192082.6,
+        "e_debit": 28809.62,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Участок №45 (Зимин) (Членские взносы 2026)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": null,
+        "o_debit": 104242.17,
+        "o_credit": 83739.45,
+        "e_debit": 20502.72,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ПАО 'КрасноярскЭнерго' (Основной договор)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 26529.81,
+        "b_credit": null,
+        "o_debit": 90120.24,
+        "o_credit": 108343.15,
+        "e_debit": 8306.9,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "50",
+      "item_name": "Касса",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": 80332.77,
+        "b_credit": null,
+        "o_debit": 352533.87,
+        "o_credit": 343795.06,
+        "e_debit": 89071.58,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "50.01",
+      "item_name": "Касса организации",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": 80332.77,
+        "b_credit": null,
+        "o_debit": 352533.87,
+        "o_credit": 343795.06,
+        "e_debit": 89071.58,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ПАО 'КрасноярскЭнерго' (Целевой взнос на дороги)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": null,
+        "o_debit": 126024.33,
+        "o_credit": 134996.24,
+        "e_debit": null,
+        "e_credit": 8971.91
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ИП Сидоров П.П. (Членские взносы 2026)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 12916.15,
+        "b_credit": null,
+        "o_debit": 110003.72,
+        "o_credit": 146276.88,
+        "e_debit": null,
+        "e_credit": 23357.01
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ПАО 'КрасноярскЭнерго' (Договор №104-Э)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 67416.62,
+        "b_credit": null,
+        "o_debit": 116505.82,
+        "o_credit": 62521.94,
+        "e_debit": 121400.5,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "60",
+      "item_name": "Расчеты с поставщиками и подрядчиками",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": 23041.78,
+        "b_credit": 129311.71,
+        "o_debit": 321714.22,
+        "o_credit": 234262.0,
+        "e_debit": null,
+        "e_credit": 18817.71
+      }
+    },
+    {
+      "code": "60.01",
+      "item_name": "Расчеты с поставщиками (в руб.)",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": null,
+        "b_credit": 129311.71,
+        "o_debit": 271048.09,
+        "o_credit": 96782.3,
+        "e_debit": 44954.08,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ПАО 'КрасноярскЭнерго' (Целевой взнос на дороги)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 63116.75,
+        "o_debit": 38080.07,
+        "o_credit": 59436.91,
+        "e_debit": null,
+        "e_credit": 84473.59
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ООО 'Водоканал' (Членские взносы 2026)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 8684.14,
+        "o_debit": 120718.0,
+        "o_credit": 16895.51,
+        "e_debit": 95138.35,
+        "e_credit": null
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ООО 'Водоканал' (Членские взносы 2026)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 57510.82,
+        "o_debit": 112250.02,
+        "o_credit": 20449.88,
+        "e_debit": 34289.32,
+        "e_credit": null
+      }
+    },
+    {
+      "code": "60.02",
+      "item_name": "Расчеты по авансам выданным",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": 23041.78,
+        "b_credit": null,
+        "o_debit": 50666.13,
+        "o_credit": 137479.7,
+        "e_debit": null,
+        "e_credit": 63771.79
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ИП Сидоров П.П. (Членские взносы 2026)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": 23041.78,
+        "b_credit": null,
+        "o_debit": 32171.81,
+        "o_credit": 85437.3,
+        "e_debit": null,
+        "e_credit": 30223.71
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Участок №12 (Фролов) (Договор №104-Э)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": null,
+        "o_debit": 18494.32,
+        "o_credit": 52042.4,
+        "e_debit": null,
+        "e_credit": 33548.08
+      }
+    },
+    {
+      "code": "86",
+      "item_name": "Целевое финансирование",
+      "hierarchy_level": 0,
+      "values": {
+        "b_debit": null,
+        "b_credit": 236357.95,
+        "o_debit": 477432.56,
+        "o_credit": 597984.31,
+        "e_debit": null,
+        "e_credit": 356909.7
+      }
+    },
+    {
+      "code": "86.01",
+      "item_name": "Целевые взносы",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": null,
+        "b_credit": 113256.87,
+        "o_debit": 272582.27,
+        "o_credit": 317018.66,
+        "e_debit": null,
+        "e_credit": 157693.26
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ПАО 'КрасноярскЭнерго' (Целевой взнос на дороги)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 34277.19,
+        "o_debit": 110102.36,
+        "o_credit": 148945.88,
+        "e_debit": null,
+        "e_credit": 73120.71
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ООО 'Водоканал' (Основной договор)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 55454.65,
+        "o_debit": 43993.25,
+        "o_credit": 26160.55,
+        "e_debit": null,
+        "e_credit": 37621.95
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ООО 'Водоканал' (Членские взносы 2026)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 23525.03,
+        "o_debit": 118486.66,
+        "o_credit": 141912.23,
+        "e_debit": null,
+        "e_credit": 46950.6
+      }
+    },
+    {
+      "code": "86.02",
+      "item_name": "Членские взносы",
+      "hierarchy_level": 1,
+      "values": {
+        "b_debit": null,
+        "b_credit": 123101.08,
+        "o_debit": 204850.29,
+        "o_credit": 280965.65,
+        "e_debit": null,
+        "e_credit": 199216.44
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Участок №45 (Зимин) (Основной договор)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 37713.21,
+        "o_debit": 5981.27,
+        "o_credit": 127033.94,
+        "e_debit": null,
+        "e_credit": 158765.88
+      }
+    },
+    {
+      "code": null,
+      "item_name": "Участок №12 (Фролов) (Целевой взнос на дороги)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 36337.39,
+        "o_debit": 124412.61,
+        "o_credit": 91186.97,
+        "e_debit": null,
+        "e_credit": 3111.75
+      }
+    },
+    {
+      "code": null,
+      "item_name": "ИП Сидоров П.П. (Целевой взнос на дороги)",
+      "hierarchy_level": 2,
+      "values": {
+        "b_debit": null,
+        "b_credit": 49050.48,
+        "o_debit": 74456.41,
+        "o_credit": 62744.74,
+        "e_debit": null,
+        "e_credit": 37338.81
+      }
+    }
+  ]
+}
