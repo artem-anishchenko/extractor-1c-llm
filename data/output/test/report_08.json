@@ -137,7 +137,7 @@
     },
     {
       "code": "60.01",
-      "item_name": "Расчеты с поставщиками (в рублях)",
+      "item_name": "Расчеты с поставщиками (в руб.)",
       "hierarchy_level": 2,
       "values": {
         "b_debit": null,
@@ -176,7 +176,7 @@
     },
     {
       "code": null,
-      "item_name": "ИП Сидоров П.П. (Ч ленские взносы 2026)",
+      "item_name": "ИП Сидоров П.П. (Членские взносы 2026)",
       "hierarchy_level": 2,
       "values": {
         "b_debit": null,
@@ -189,7 +189,7 @@
     },
     {
       "code": "60.02",
-      "item_name": "Расчеты по авансам",
+      "item_name": "Расчеты по авансам выданным",
       "hierarchy_level": 2,
       "values": {
         "b_debit": 147597.0,

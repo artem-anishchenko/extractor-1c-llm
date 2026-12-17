@@ -21,7 +21,7 @@
     {
       "code": "1110",
       "item_name": "Нематериальные активы",
-      "hierarchy_level": 1,
+      "hierarchy_level": 0,
       "values": {
         "b_debit": 80265.63,
         "b_credit": null,
@@ -73,7 +73,7 @@
     {
       "code": "1150",
       "item_name": "Основные средства",
-      "hierarchy_level": 1,
+      "hierarchy_level": 0,
       "values": {
         "b_debit": 31034.7,
         "b_credit": null,
@@ -255,7 +255,7 @@
     {
       "code": "1310",
       "item_name": "Уставный капитал",
-      "hierarchy_level": 1,
+      "hierarchy_level": 0,
       "values": {
         "b_debit": null,
         "b_credit": 136481.36,
@@ -307,7 +307,7 @@
     {
       "code": "1370",
       "item_name": "Нераспределенная прибыль",
-      "hierarchy_level": 1,
+      "hierarchy_level": 0,
       "values": {
         "b_debit": null,
         "b_credit": 96360.57,
@@ -332,7 +332,7 @@
     },
     {
       "code": null,
-      "item_name": "Субконто: Централь ный офис",
+      "item_name": "Субконто: Центральный офис",
       "hierarchy_level": 2,
       "values": {
         "b_debit": null,
@@ -359,7 +359,7 @@
     {
       "code": "1520",
       "item_name": "Кредиторская задолженность",
-      "hierarchy_level": 1,
+      "hierarchy_level": 0,
       "values": {
         "b_debit": null,
         "b_credit": 139054.18,

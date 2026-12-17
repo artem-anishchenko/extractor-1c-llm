@@ -73,7 +73,7 @@
     {
       "code": "50",
       "item_name": "Касса",
-      "hierarchy_level": 1,
+      "hierarchy_level": 0,
       "values": {
         "b_debit": 151951.16,
         "b_credit": null,
@@ -86,7 +86,7 @@
     {
       "code": "50.01",
       "item_name": "Касса организации",
-      "hierarchy_level": 2,
+      "hierarchy_level": 1,
       "values": {
         "b_debit": 151951.16,
         "b_credit": null,
@@ -98,7 +98,7 @@
     },
     {
       "code": null,
-      "item_name": "Участок №45 (Зимин ) (Основной договор)",
+      "item_name": "Участок №45 (Зимин) (Основной договор)",
       "hierarchy_level": 2,
       "values": {
         "b_debit": 51561.51,
@@ -138,7 +138,7 @@
     {
       "code": "60",
       "item_name": "Расчеты с поставщиками и подрядчиками",
-      "hierarchy_level": 1,
+      "hierarchy_level": 0,
       "values": {
         "b_debit": 65418.13,
         "b_credit": 151800.88,
@@ -151,7 +151,7 @@
     {
       "code": "60.01",
       "item_name": "Расчеты с поставщиками (в руб.)",
-      "hierarchy_level": 2,
+      "hierarchy_level": 1,
       "values": {
         "b_debit": null,
         "b_credit": 151800.88,
@@ -203,7 +203,7 @@
     {
       "code": "60.02",
       "item_name": "Расчеты по авансам выданным",
-      "hierarchy_level": 2,
+      "hierarchy_level": 1,
       "values": {
         "b_debit": 65418.13,
         "b_credit": null,
@@ -215,7 +215,7 @@
     },
     {
       "code": null,
-      "item_name": "Участок №45 (Зимин ) (Договор №104-Э)",
+      "item_name": "Участок №45 (Зимин) (Договор №104-Э)",
       "hierarchy_level": 2,
       "values": {
         "b_debit": null,
@@ -242,7 +242,7 @@
     {
       "code": "86",
       "item_name": "Целевое финансирование",
-      "hierarchy_level": 1,
+      "hierarchy_level": 0,
       "values": {
         "b_debit": null,
         "b_credit": 290843.95,
@@ -255,7 +255,7 @@
     {
       "code": "86.01",
       "item_name": "Целевые взносы",
-      "hierarchy_level": 2,
+      "hierarchy_level": 1,
       "values": {
         "b_debit": null,
         "b_credit": 152229.23,
@@ -307,7 +307,7 @@
     {
       "code": "86.02",
       "item_name": "Членские взносы",
-      "hierarchy_level": 2,
+      "hierarchy_level": 1,
       "values": {
         "b_debit": null,
         "b_credit": 138614.72,
@@ -319,7 +319,7 @@
     },
     {
       "code": null,
-      "item_name": "Участок №45 (Зимин ) (Договор №104-Э)",
+      "item_name": "Участок №45 (Зимин) (Договор №104-Э)",
       "hierarchy_level": 2,
       "values": {
         "b_debit": null,

@@ -1,12 +1,15 @@
 import os
 import time
 import logging
+import ollama
 from fastapi import FastAPI, UploadFile, File, HTTPException, status
 
-# Задаем переменную окружения ДО импорта библиотеки ollama.
-# Это сообщает клиенту точный адрес контейнера-сервера Ollama в сети Docker.
-os.environ["OLLAMA_HOST"] = "http://host.docker.internal:11434"
-import ollama
+# Используем переменную окружения из docker-compose, либо дефолтное имя сервиса в сети Docker
+if not os.environ.get("OLLAMA_HOST"):
+     #os.environ["OLLAMA_HOST"] = "http://127.0.0.1:11434"
+    os.environ["OLLAMA_HOST"] = "http://ollama:11434"
+
+
 
 # Импортируем актуальные классы и модули из структуры app/ для валидации и процессинга
 from app.schemas import ExtractedReport, ExtractionLog
@@ -15,9 +18,9 @@ from app.baseline import run_baseline_extractor
 
 # Настройка логирования в файл и создание системных папок на диске
 os.makedirs("logs", exist_ok=True)
-os.makedirs("data", exist_ok=True)  # Гарантируем создание папки под temp-файлы во избежание FileNotFoundError
+os.makedirs("data", exist_ok=True)
 
-# Конфигурируем базовое логирование: вывод направляется параллельно в файл и в консоль контейнера (StreamHandler)
+# Конфигурируем базовое логирование: вывод направляется параллельно в файл и в консоль контейнера
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -27,36 +30,73 @@ logging.basicConfig(
     ]
 )
 
-# Инициализируем веб-приложение FastAPI с метаданными для интерактивной документации Swagger (/docs)
+# Инициализируем веб-приложение FastAPI
 app = FastAPI(
     title="1С Financial Extractor API",
-    description="REST API для извлечения финансовых показателей из отчетов 1С с помощью локальной LLM Qwen 2.5",
+    description="REST API для извлечения финансовых показателей из отчетов 1С с помощью динамически определяемой локальной LLM",
     version="1.0.0"
 )
 
-# Точное имя модели, как оно регистрируется в docker-compose и манифесте Ollama
-MODEL_NAME = "qwen2.5-1.5b-instruct-q4_k_m"
+# Инициализируем базовое значение (обновится автоматически при первом запросе)
+MODEL_NAME = "Не определена"
+
+def get_local_model_name() -> str:
+    """
+    Динамически запрашивает у Ollama список зарегистрированных моделей
+    и автоматически возвращает имя первой доступной модели.
+    """
+    try:
+        models_data = ollama.list()
+        # Обрабатываем возможные различия в структуре ответа библиотеки ollama разных версий
+        models_list = models_data.get("models", []) if isinstance(models_data, dict) else getattr(models_data, "models", [])
+        
+        if models_list:
+            first_model = models_list[0]
+            name = first_model.get("model") if isinstance(first_model, dict) else getattr(first_model, "model", None)
+            return name if name else "Не определена"
+    except Exception as e:
+        logging.warning(f"Не удалось динамически получить имя модели от Ollama: {e}")
+    return "Не определена"
+
 
 @app.get("/health", summary="Проверка состояния сервиса")
 async def health_check():
     """
-    Проверяет доступность API и локального сервера Ollama по сетевому мосту.
+    Проверяет доступность API и локального сервера Ollama, динамически обновляя имя модели.
     """
+    global MODEL_NAME
     try:
-        # Пробуем запросить список моделей у Ollama — это лучший способ проверить живой коннект
+        # Проверяем живой коннект к API Ollama
         ollama.list()
-        return {"status": "healthy", "ollama_connected": True, "model": MODEL_NAME}
+        
+        # Динамически запрашиваем имя модели из реестра Ollama
+        MODEL_NAME = get_local_model_name()
+        
+        if MODEL_NAME != "Не определена":
+            return {"status": "healthy", "ollama_connected": True, "model": MODEL_NAME}
+        else:
+            return {"status": "degraded", "ollama_connected": True, "model": "Модели создаются или не найдены в Ollama"}
+            
     except Exception as e:
-        # Если мост host.docker.internal недоступен, переводим статус сервиса в degraded
-        logging.error(f"Ollama connection failed on host.docker.internal: {e}")
-        return {"status": "degraded", "ollama_connected": False, "error": str(e)}
+        logging.error(f"Ollama connection failed: {e}")
+        return {"status": "degraded", "ollama_connected": False, "error": str(e), "model": "Нет связи с Ollama"}
 
-@app.post("/api/v1/extract/llm", response_model=ExtractedReport, summary="Извлечение показателей через Qwen 2.5")
+
+@app.post("/api/v1/extract/llm", response_model=ExtractedReport, summary="Извлечение показателей через LLM")
 async def extract_metrics_llm(file: UploadFile = File(...)):
     """
-    Принимает текстовый файл отчета 1С, отправляет его в локальный гибридный модуль 
-    инференса (LLM для шапки + детерминированный разбор строк).
+    Принимает текстовый файл отчета 1С, отправляет его в локальный гибридный модуль инференса.
     """
+    global MODEL_NAME
+    
+    # Синхронизируем имя модели перед инференсом
+    MODEL_NAME = get_local_model_name()
+    if MODEL_NAME == "Не определена":
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Локальная модель не зарегистрирована в Ollama или сервер недоступен."
+        )
+
     # Валидация расширения файла на уровне API
     if not file.filename.endswith('.txt'):
         raise HTTPException(
@@ -66,7 +106,6 @@ async def extract_metrics_llm(file: UploadFile = File(...)):
         
     start_time = time.time()
     try:
-        # Читаем бинарный контент и пробуем декодировать в UTF-8
         content_bytes = await file.read()
         text_content = content_bytes.decode("utf-8")
     except UnicodeDecodeError:
@@ -75,21 +114,21 @@ async def extract_metrics_llm(file: UploadFile = File(...)):
             detail="Ошибка кодировки файла. Ожидается UTF-8."
         )
 
-    logging.info(f"Начало обработки файла {file.filename} через модель {MODEL_NAME}")
+    logging.info(f"Начало обработки файла {file.filename} через динамическую модель {MODEL_NAME}")
 
-    # Создаем временный файл на диске, так как ядро парсера (extract_with_llm) работает со строковыми путями
+    # Создаем временный файл на диске
     temp_path = f"data/temp_llm_{file.filename}"
     try:
         with open(temp_path, "wb") as f:
             f.write(content_bytes)
         
-        # Вызов нашего высокопроизводительного гибридного ИИ-клиента
+        # Вызов гибридного ИИ-клиента
         validated_report = extract_with_llm(temp_path)
         
         execution_time = time.time() - start_time
         logging.info(f"Файл {file.filename} успешно обработан за {execution_time:.2f} сек. Валидация успешна.")
         
-        # Логируем нефункциональные метрики производительности согласно ПЗ
+        # Логируем метрики производительности
         log_meta = ExtractionLog(
             execution_time_sec=execution_time,
             model_name=MODEL_NAME,
@@ -97,7 +136,6 @@ async def extract_metrics_llm(file: UploadFile = File(...)):
         )
         logging.info(f"Метрики инференса: {log_meta.model_dump_json()}")
 
-        # Возвращаем строго валидированную Pydantic-модель отчета (FastAPI автоматически превратит её в структурированный JSON)
         return validated_report
 
     except Exception as e:
@@ -108,14 +146,14 @@ async def extract_metrics_llm(file: UploadFile = File(...)):
             detail=f"Ошибка обработки модели или валидации схемы: {str(e)}"
         )
     finally:
-        # Блок гарантирует удаление временного файла из контейнера при любом исходе обработки
         if os.path.exists(temp_path):
             os.remove(temp_path)
+
 
 @app.post("/api/v1/extract/baseline", response_model=ExtractedReport, summary="Извлечение показателей через Baseline (Regex)")
 async def extract_metrics_baseline(file: UploadFile = File(...)):
     """
-    Эндпоинт для запуска детерминированного baseline-парсера (для последующего сравнения результатов).
+    Эндпоинт для запуска детерминированного baseline-парсера.
     """
     if not file.filename.endswith('.txt'):
         raise HTTPException(status_code=400, detail="Допускаются только текстовые файлы (.txt)")
@@ -126,15 +164,13 @@ async def extract_metrics_baseline(file: UploadFile = File(...)):
         with open(temp_path, "wb") as f:
             f.write(content)
             
-        # Извлекаем данные силами регулярных выражений бейзлайна
         result = run_baseline_extractor(temp_path)
         return result
     finally:
-        # Очистка дискового пространства контейнера от временного файла бейзлайна
         if os.path.exists(temp_path):
             os.remove(temp_path)
 
+
 if __name__ == "__main__":
     import uvicorn
-    # Запуск веб-сервера ASGI uvicorn на порту 8000 с поддержкой автоматической перезагрузки кода (reload=True)
     uvicorn.run("app.api.app:app", host="0.0.0.0", port=8000, reload=True)

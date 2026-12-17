@@ -20,7 +20,7 @@
     },
     {
       "code": "1110",
-      "item_name": "Нематериальные акти вы",
+      "item_name": "Нематериальные активы",
       "hierarchy_level": 0,
       "values": {
         "b_debit": 75905.26,
@@ -163,7 +163,7 @@
     },
     {
       "code": null,
-      "item_name": "Субконто: Централь ный офис",
+      "item_name": "Субконто: Центральный офис",
       "hierarchy_level": 2,
       "values": {
         "b_debit": 42373.53,
@@ -397,7 +397,7 @@
     },
     {
       "code": null,
-      "item_name": "Субконто: Расчетны й счет",
+      "item_name": "Субконто: Расчетный счет",
       "hierarchy_level": 2,
       "values": {
         "b_debit": null,

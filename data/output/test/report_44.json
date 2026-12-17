@@ -85,7 +85,7 @@
     },
     {
       "code": null,
-      "item_name": "Субконто: Расчетны й счет",
+      "item_name": "Субконто: Расчетный счет",
       "hierarchy_level": 2,
       "values": {
         "b_debit": 78456.01,
@@ -123,9 +123,9 @@
       }
     },
     {
-      "code": "1210",
-      "item_name": "Запасы",
-      "hierarchy_level": 1,
+      "code": "1300",
+      "item_name": "КАПИТАЛ И РЕЗЕРВЫ",
+      "hierarchy_level": 0,
       "values": {
         "b_debit": 52309.15,
         "b_credit": null,
@@ -253,8 +253,8 @@
       }
     },
     {
-      "code": "1300",
-      "item_name": "КАПИТАЛ И РЕЗЕРВЫ",
+      "code": "1300КАПИТАЛ",
+      "item_name": "И РЕЗЕРВЫ",
       "hierarchy_level": 0,
       "values": {
         "b_debit": null,
@@ -358,7 +358,7 @@
     },
     {
       "code": "1500",
-      "item_name": "КРАТКОСРОЧНЫЕ ОБЯЗАТ ЕЛЬСТВА",
+      "item_name": "КРАТКОСРОЧНЫЕ ОБЯЗАТЕЛЬСТВА",
       "hierarchy_level": 0,
       "values": {
         "b_debit": null,

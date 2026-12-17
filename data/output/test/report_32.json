@@ -20,7 +20,7 @@
     },
     {
       "code": "1110",
-      "item_name": "Нематериальные акти вы",
+      "item_name": "Нематериальные активы",
       "hierarchy_level": 0,
       "values": {
         "b_debit": 14552.96,
@@ -60,7 +60,7 @@
     {
       "code": "1150",
       "item_name": "Основные средства",
-      "hierarchy_level": 1,
+      "hierarchy_level": 0,
       "values": {
         "b_debit": 82528.26,
         "b_credit": null,
@@ -189,7 +189,7 @@
     },
     {
       "code": null,
-      "item_name": "Субконто: Расчетны й счет",
+      "item_name": "Субконто: Расчетный счет",
       "hierarchy_level": 2,
       "values": {
         "b_debit": null,
@@ -307,7 +307,7 @@
     {
       "code": "1370",
       "item_name": "Нераспределенная прибыль",
-      "hierarchy_level": 1,
+      "hierarchy_level": 0,
       "values": {
         "b_debit": null,
         "b_credit": 113709.11,

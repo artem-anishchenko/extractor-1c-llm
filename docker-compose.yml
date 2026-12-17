@@ -6,7 +6,7 @@ services:
     image: ollama/ollama:latest
     container_name: financial_extractor_ollama
     expose:
-      - "11434"        # Порт закрыт для внешнего интернета, доступен только для backend
+      - "11434"
     networks:
       - secure_ai_net
     volumes:
@@ -15,16 +15,6 @@ services:
     environment:
       - OLLAMA_HOST=0.0.0.0
       - OLLAMA_NUM_PARALLEL=1
-    entrypoint: [ "/bin/sh", "-c" ]
-    command: >
-      "ollama serve & 
-      SERVER_PID=$$!;
-      echo 'Ожидание запуска сервера Ollama...' && 
-      sleep 5 && 
-      echo 'Автоматическая регистрация модели qwen2.5 из Modelfile...' && 
-      ollama create qwen2.5-1.5b-instruct-q4_k_m -f /share/Modelfile && 
-      echo '🎉 Модель успешно зарегистрирована!' && 
-      wait $$SERVER_PID"
     deploy:
       resources:
         reservations:
@@ -33,13 +23,34 @@ services:
               count: all
               capabilities: [gpu]
 
+  # Инициализатор модели (выполнится один раз и завершится)
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: financial_extractor_ollama_init
+    networks:
+      - secure_ai_net
+    volumes:
+      - .:/share:ro
+    environment:
+      - OLLAMA_HOST=ollama:11434
+      - MODEL_NAME=qwen2.5-1.5b-instruct-q4_k_m
+    entrypoint: [ "/bin/sh", "-c" ]
+    command: >
+      "echo 'Ожидание запуска основного сервера Ollama...';
+      sleep 5;
+      echo 'Автоматическая регистрация модели из Modelfile...';
+      ollama create $$MODEL_NAME -f /share/Modelfile;
+      echo '🎉 Модель успешно зарегистрирована!';"
+    depends_on:
+      - ollama
+
   # 2. Сервис асинхронного REST API бэкенда
   backend:
     build: .
     container_name: financial_extractor_backend
     command: python -m uvicorn app.api.app:app --host 0.0.0.0 --port 8000
     expose:
-      - "8000"         # Порт закрыт для внешнего интернета, доступен только для frontend
+      - "8000"
     networks:
       - secure_ai_net
     volumes:
@@ -47,8 +58,10 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - OLLAMA_HOST=http://ollama:11434
+      - MODEL_NAME=qwen2.5-1.5b-instruct-q4_k_m
     depends_on:
-      - ollama
+      ollama-init:
+        condition: service_completed_successfully
 
   # 3. Сервис графического веб-интерфейса сайта (Безопасный шлюз)
   frontend:
@@ -56,7 +69,7 @@ services:
     container_name: financial_extractor_frontend
     command: python -m streamlit run app/ui/ui.py --server.port=8501 --server.address=0.0.0.0
     ports:
-      - "8501:8501"    # Доступ из внешнего мира открыт ТОЛЬКО к визуальной веб-морде на вашем ПК
+      - "8501:8501"
     networks:
       - secure_ai_net
     volumes:
@@ -69,4 +82,4 @@ volumes:
 
 networks:
   secure_ai_net:
-    driver: bridge     # Единая изолированная сеть-мост без публикации портов API наружу
+    driver: bridge

@@ -85,7 +85,7 @@
     },
     {
       "code": null,
-      "item_name": "ПАО 'КрасноярскЭне рго' (Договор №104-Э)",
+      "item_name": "ПАО 'КрасноярскЭнерго' (Договор №104-Э)",
       "hierarchy_level": 2,
       "values": {
         "b_debit": null,
@@ -241,7 +241,7 @@
     },
     {
       "code": null,
-      "item_name": "Участок №12 (Фроло в) (Договор №104-Э)",
+      "item_name": "Участок №12 (Фролов) (Договор №104-Э)",
       "hierarchy_level": 2,
       "values": {
         "b_debit": null,
@@ -280,7 +280,7 @@
     },
     {
       "code": null,
-      "item_name": "ИП Сидоров П.П. (О сновной договор)",
+      "item_name": "ИП Сидоров П.П. (Основной договор)",
       "hierarchy_level": 2,
       "values": {
         "b_debit": null,
